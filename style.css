@@ -1,0 +1,853 @@
+/* =========================================
+   라이트 모드: 따뜻한 오트밀 & 보태니컬 그린 테마
+   ========================================= */
+:root {
+  --bg-body: #f4f7f4;
+  --bg-card: #ffffff;
+  --bg-sub: #f7faf7;
+  --bg-badge: #e6efe8;
+  --summary-gradient: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  --text-main: #183024;
+  --text-body: #2c4237;
+  --text-muted: #677d71;
+  --border-color: #d5e2d8;
+  --border-light: #e6efe8;
+  --selected-border: #1b4332;
+  --primary-color: #2d6a4f;
+  --primary-hover: #1b4332;
+  --accent-mint: #40916c;
+  --save-btn-bg: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+  --save-btn-text: #ffffff;
+  --card-shadow: 0 8px 24px rgba(27, 67, 50, 0.06);
+
+  /* 요일 및 날짜 숫자 텍스트 색상 */
+  --weekday-color: #000000;
+  --sat-color: #2563eb;
+  --sun-color: #dc2626;
+
+  /* 점수 구간 색상 */
+  --score-empty-bg: #f1f5f2;
+  --score-empty-text: #74887c;
+  --score-red-bg: #ffe8e6;
+  --score-red-text: #c93b2b;
+  --score-yellow-bg: #fff4d6;
+  --score-yellow-text: #b87400;
+  --score-green-bg: #dcfce7;
+  --score-green-text: #15803d;
+  --score-blue-bg: #dbeafe;
+  --score-blue-text: #1d4ed8;
+
+  /* 음주 영역 */
+  --alcohol-bg: #fff5f5;
+  --alcohol-border: #fed7d7;
+  --alcohol-title: #9b2c2c;
+  --alcohol-sub: #c53030;
+}
+
+/* =========================================
+   다크 모드: 눈이 편안한 딥 포레스트 테마
+   ========================================= */
+[data-theme="dark"] {
+  --bg-body: #0d1713;
+  --bg-card: #15241e;
+  --bg-sub: #1c2f27;
+  --bg-badge: #243b31;
+  --summary-gradient: linear-gradient(135deg, #1b4332 0%, #0f291e 100%);
+  --text-main: #edf5f0;
+  --text-body: #d3e3d9;
+  --text-muted: #8ca396;
+  --border-color: #294237;
+  --border-light: #22382e;
+  --selected-border: #74c69d;
+  --primary-color: #52b788;
+  --primary-hover: #74c69d;
+  --accent-mint: #74c69d;
+  --save-btn-bg: linear-gradient(135deg, #40916c 0%, #52b788 100%);
+  --save-btn-text: #091510;
+  --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+  /* 요일 및 날짜 숫자 텍스트 색상 */
+  --weekday-color: #edf5f0;
+  --sat-color: #60a5fa;
+  --sun-color: #f87171;
+
+  /* 점수 구간 색상 (다크) */
+  --score-empty-bg: #1c2f27;
+  --score-empty-text: #8ca396;
+  --score-red-bg: #4a1815;
+  --score-red-text: #ffa8a0;
+  --score-yellow-bg: #473208;
+  --score-yellow-text: #ffd670;
+  --score-green-bg: #143d24;
+  --score-green-text: #8ce99a;
+  --score-blue-bg: #17335c;
+  --score-blue-text: #91caff;
+
+  /* 음주 영역 (다크) */
+  --alcohol-bg: #361518;
+  --alcohol-border: #632429;
+  --alcohol-title: #feb2b2;
+  --alcohol-sub: #fc8181;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-body);
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 64px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  line-height: 1.45;
+}
+
+.container {
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+}
+
+/* 헤더 & 브랜드 */
+.app-header {
+  margin-bottom: 18px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-leaf {
+  font-size: 26px;
+  background-color: var(--bg-card);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.title-row h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.4px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.today-badge {
+  font-size: 12px;
+  font-weight: 700;
+  background-color: var(--bg-badge);
+  color: var(--primary-color);
+  padding: 7px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.theme-toggle-btn {
+  font-size: 12px;
+  font-weight: 700;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+/* 웰니스 평균 대시보드 배너 */
+.avg-summary {
+  display: flex;
+  align-items: center;
+  background: var(--summary-gradient);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 24px rgba(27, 67, 50, 0.18);
+}
+
+.avg-box {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.avg-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b7e4c7;
+  margin-bottom: 4px;
+}
+
+.avg-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.avg-divider {
+  width: 1px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 공통 카드 */
+.card {
+  background-color: var(--bg-card);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 18px;
+  border: 1px solid var(--border-light);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* 년/월/주 드롭다운 */
+.dropdown-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--bg-sub);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.week-range-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 12px 0 14px;
+}
+
+/* 월~일 7일 카드 셀렉트 */
+.day-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.day-card {
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 11px 2px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-width: 0;
+}
+
+.day-card:hover {
+  transform: translateY(-3px);
+}
+
+.day-card.selected {
+  border-color: var(--selected-border);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(27, 67, 50, 0.16);
+}
+
+/* 월~금 기본 요일 글자 & 날짜 숫자 */
+.day-card .day-name {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  color: var(--weekday-color);
+}
+
+.day-card .day-num {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--weekday-color);
+}
+
+/* 토요일 파란색 / 일요일 빨간색 지정 (요일 및 숫자 공통) */
+.day-card.is-sat .day-name,
+.day-card.is-sat .day-num {
+  color: var(--sat-color);
+}
+
+.day-card.is-sun .day-name,
+.day-card.is-sun .day-num {
+  color: var(--sun-color);
+}
+
+.day-card .day-score {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .day-card .day-score {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* 점수 구간별 색상 클래스 */
+.score-empty {
+  background-color: var(--score-empty-bg);
+  color: var(--score-empty-text);
+}
+
+.score-red {
+  background-color: var(--score-red-bg);
+  color: var(--score-red-text);
+}
+
+.score-yellow {
+  background-color: var(--score-yellow-bg);
+  color: var(--score-yellow-text);
+}
+
+.score-green {
+  background-color: var(--score-green-bg);
+  color: var(--score-green-text);
+}
+
+.score-blue {
+  background-color: var(--score-blue-bg);
+  color: var(--score-blue-text);
+}
+
+/* 범례 */
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.legend-row .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* 입력 영역 헤더 */
+.selected-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px dashed var(--border-color);
+  gap: 10px;
+}
+
+.selected-day-header > div:first-child {
+  min-width: 0;
+}
+
+.selected-day-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.sub-guide {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.live-score-badge {
+  font-size: 18px;
+  font-weight: 800;
+  padding: 9px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+/* 폼 그룹 */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.group-header label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.group-header small {
+  display: inline-block;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.info-tag {
+  font-size: 14px;
+  color: var(--primary-color);
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 식사 버튼 */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.toggle-btn {
+  padding: 13px 6px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  background-color: var(--bg-sub);
+  color: var(--text-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.toggle-btn:hover {
+  border-color: var(--primary-color);
+}
+
+.toggle-btn.active {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.25);
+}
+
+[data-theme="dark"] .toggle-btn.active {
+  color: #091510;
+}
+
+.toggle-btn.warn-btn.active {
+  background-color: #e05252;
+  border-color: #e05252;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(224, 82, 82, 0.25);
+}
+
+/* 통합 운동 입력 & 목록 추가 */
+.workout-box {
+  background-color: var(--bg-sub);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.workout-controls {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 78px 66px;
+  gap: 7px;
+  align-items: center;
+}
+
+.workout-controls > * {
+  min-width: 0;
+}
+
+.workout-controls select {
+  padding: 10px 7px;
+  font-size: 12px;
+  background-color: var(--bg-card);
+}
+
+.workout-controls input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.workout-controls input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.workout-type {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 0;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.cardio-tag {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.anaerobic-tag {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+[data-theme="dark"] .cardio-tag {
+  background-color: #16364d;
+  color: #7dd3fc;
+}
+
+[data-theme="dark"] .anaerobic-tag {
+  background-color: #163b26;
+  color: #86efac;
+}
+
+.min-input-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding-right: 8px;
+  background-color: var(--bg-card);
+}
+
+.min-input-wrap:focus-within {
+  border-color: var(--primary-color);
+}
+
+.min-input-wrap input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  padding: 10px 3px 10px 6px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.min-input-wrap input[type="number"]:focus {
+  outline: none;
+}
+
+.min-input-wrap span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.add-workout-btn {
+  padding: 10px 8px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+[data-theme="dark"] .add-workout-btn {
+  color: #091510;
+}
+
+.add-workout-btn:hover {
+  opacity: 0.92;
+}
+
+.add-workout-btn:active {
+  transform: scale(0.98);
+}
+
+.workout-list {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.workout-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.workout-list-item {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.workout-list-item > * {
+  min-width: 0;
+}
+
+.workout-list-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workout-list-min {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-color);
+  white-space: nowrap;
+}
+
+.delete-workout-btn {
+  border: 1px solid var(--alcohol-border);
+  background-color: var(--alcohol-bg);
+  color: var(--alcohol-title);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quick-min-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.quick-btn {
+  padding: 10px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  background-color: var(--bg-sub);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-color);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.quick-btn:hover {
+  background-color: var(--bg-badge);
+}
+
+.quick-btn.reset {
+  color: var(--text-muted);
+}
+
+/* 음주 체크 */
+.alcohol-group {
+  background-color: var(--alcohol-bg);
+  border: 1.5px solid var(--alcohol-border);
+  border-radius: 16px;
+  padding: 15px 18px;
+}
+
+.alcohol-check-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.alcohol-text span {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--alcohol-title);
+}
+
+.alcohol-text small {
+  font-size: 12px;
+  color: var(--alcohol-sub);
+}
+
+.alcohol-check-label input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: #e05252;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 저장 버튼 */
+.save-btn {
+  width: 100%;
+  background: var(--save-btn-bg);
+  color: var(--save-btn-text);
+  border: none;
+  padding: 17px;
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(45, 106, 79, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.save-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(45, 106, 79, 0.35);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   모바일 반응형 미디어 쿼리 (480px 이하)
+   ========================================= */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 12px 48px;
+  }
+
+  .card {
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+
+  .brand-leaf {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .title-row h1 {
+    font-size: 19px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .today-badge,
+  .theme-toggle-btn {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  .avg-summary {
+    padding: 15px 14px;
+    border-radius: 16px;
+  }
+
+  .avg-value {
+    font-size: 20px;
+  }
+
+  .dropdown-row {
+    gap: 6px;
+  }
+
+  select {
+    padding: 9px 6px;
+    font-size: 13px;
+  }
+
+  .day-cards-grid {
+    gap: 4px;
+  }
+
+  .day-card {
+    padding: 8px 1px;
+    border-radius: 12px;

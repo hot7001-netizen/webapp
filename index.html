@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>슬로우핏 - 매일 가볍게 채우는 건강 밸런스</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 헤더 & 테마 토글 & 웰니스 평균 대시보드 -->
+    <header class="app-header">
+      <div class="title-row">
+        <div class="brand-wrap">
+          <span class="brand-leaf">🌿</span>
+          <div>
+            <h1>슬로우핏</h1>
+            <p class="brand-sub">하루 한 걸음, 내 몸을 위한 건강한 리듬</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="today-badge" class="today-badge">오늘</span>
+          <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="테마 전환">
+            🌙 다크
+          </button>
+        </div>
+      </div>
+
+      <!-- 주간 / 월간 평균 웰니스 카드 -->
+      <div class="avg-summary">
+        <div class="avg-box">
+          <span class="avg-label">🌱 주간 평균 밸런스</span>
+          <strong id="weekly-avg-score" class="avg-value">0점</strong>
+        </div>
+        <div class="avg-divider"></div>
+        <div class="avg-box">
+          <span class="avg-label">🌳 월간 평균 밸런스</span>
+          <strong id="monthly-avg-score" class="avg-value">0점</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- 년/월/주 드롭다운 & 월~일 카드 셀렉트 -->
+    <section class="card period-section">
+      <div class="dropdown-row">
+        <select id="year-select" aria-label="연도 선택"></select>
+        <select id="month-select" aria-label="월 선택"></select>
+        <select id="week-select" aria-label="주차 선택"></select>
+      </div>
+      <p id="week-range-text" class="week-range-text">기간 불러오는 중...</p>
+
+      <!-- 월~일 7일 카드 그리드 -->
+      <div id="day-cards-grid" class="day-cards-grid"></div>
+
+      <!-- 색상 범례 -->
+      <div class="legend-row">
+        <span><i class="dot score-red"></i>0~39 충전필요</span>
+        <span><i class="dot score-yellow"></i>40~69 보통</span>
+        <span><i class="dot score-green"></i>70~99 활력</span>
+        <span><i class="dot score-blue"></i>100점 최상</span>
+      </div>
+    </section>
+
+    <!-- 선택된 날짜 기록 입력 영역 -->
+    <main class="card input-section">
+      <div class="selected-day-header">
+        <div>
+          <h2 id="selected-date-title">2026년 11월 26일 (목)</h2>
+          <p class="sub-guide">오늘 내 몸에 채운 식사와 움직임을 기록해 보세요</p>
+        </div>
+        <div id="live-score-badge" class="live-score-badge score-red">
+          <span id="live-score-num">0</span>점
+        </div>
+      </div>
+
+      <!-- 1. 식사 기록 -->
+      <div class="form-group">
+        <div class="group-header">
+          <label>🥗 건강한 식사 <small>(끼니당 +15점 · 야식 -10점)</small></label>
+          <span class="info-tag"><strong id="meal-count">0</strong>끼</span>
+        </div>
+        <div class="meal-grid" id="meal-buttons">
+          <button type="button" class="toggle-btn" data-meal="아침">☀️ 아침</button>
+          <button type="button" class="toggle-btn" data-meal="점심">🌤️ 점심</button>
+          <button type="button" class="toggle-btn" data-meal="저녁">🌙 저녁</button>
+          <button type="button" class="toggle-btn warn-btn" data-meal="간식/야식">🍕 간식/야식</button>
+        </div>
+      </div>
+
+      <!-- 2. 운동 기록 (통합 입력 + 목록 추가) -->
+      <div class="form-group">
+        <div class="group-header">
+          <label>🏃 활력 운동 <small>(시간으로만 점수 반영 · 최대 50분=50점)</small></label>
+          <span class="info-tag">총 <strong id="total-workout-min">0</strong>분</span>
+        </div>
+
+        <div class="workout-box">
+          <div class="workout-controls">
+            <select id="workout-type" aria-label="운동 구분">
+              <option value="유산소">유산소</option>
+              <option value="무산소">무산소</option>
+            </select>
+            <input type="text" id="workout-name" placeholder="종목 직접입력 (예: 러닝, 스쿼트)" />
+            <div class="min-input-wrap">
+              <input type="number" id="workout-min" min="0" max="300" step="5" value="0" inputmode="numeric" />
+              <span>분</span>
+            </div>
+            <button type="button" id="add-workout-btn" class="add-workout-btn">+ 추가</button>
+          </div>
+
+          <ul id="workout-list" class="workout-list"></ul>
+        </div>
+
+        <!-- 빠른 시간 추가 버튼 -->
+        <div class="quick-min-row">
+          <button type="button" class="quick-btn" data-add="30">+ 30분</button>
+          <button type="button" class="quick-btn" data-add="50">+ 50분</button>
+          <button type="button" id="reset-workout-btn" class="quick-btn reset">목록 초기화</button>
+        </div>
+      </div>
+
+      <!-- 3. 음주 여부 체크 -->
+      <div class="form-group alcohol-group">
+        <label class="alcohol-check-label" for="alcohol-check">
+          <div class="alcohol-text">
+            <span>🍺 오늘 음주 여부</span>
+            <small>체크 시 회복을 위해 25점이 차감됩니다</small>
+          </div>
+          <input type="checkbox" id="alcohol-check" />
+        </label>
+      </div>
+
+      <button type="button" id="save-btn" class="save-btn">✨ 오늘의 건강 기록 저장하기</button>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
